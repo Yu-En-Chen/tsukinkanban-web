@@ -142,7 +142,7 @@ export const dataSourceContent = `
                                 </div>
                                 <div>
                                     <p style="color: var(--text-main); font-weight: 600; margin: 0 0 3px 0; font-size: 0.9em;">空港</p>
-                                    <p style="color: var(--text-secondary); margin: 0; font-size: 0.85em; line-height: 1.7;">成田空港、羽田空港</p>
+                                    <p style="color: var(--text-secondary); margin: 0; font-size: 0.85em; line-height: 1.7;">羽田空港</p>
                                 </div>
                             </div>
                         </div>

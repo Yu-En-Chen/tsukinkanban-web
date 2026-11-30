@@ -6,7 +6,7 @@ const SOURCES_URL = 'https://api.tsukinkanban.com/api/sources';
 const COUNTDOWN_DAYS = 30; // 終了日の 30 日前から通知・履歴に予告を出す
 
 const RAILWAY_ENDED_TEXT = 'JR東日本・東武・西武・京急・京王・東急の運行情報は、公共交通オープンデータチャレンジのデータ提供終了（2027年2月28日）に伴い表示を終了しました。';
-const FLIGHT_ENDED_TEXT = '成田・羽田空港の運航情報（JAL・ANA以外）は提供を終了しました。';
+const FLIGHT_ENDED_TEXT = '羽田空港の運航情報（JAL・ANA以外）は提供を終了しました。';
 
 window.GlobalSources = window.GlobalSources || null;
 
@@ -35,7 +35,7 @@ export function railwayEndedNotice() {
     return endedSources().some(x => x.id !== 'flights_nrt_hnd') ? RAILWAY_ENDED_TEXT : '';
 }
 
-// 成田・羽田の一般航班が終了していれば案内文
+// 羽田の一般の便（JAL・ANA 以外）が終了していれば案内文
 export function flightEndedNotice() {
     return endedSources().some(x => x.id === 'flights_nrt_hnd') ? FLIGHT_ENDED_TEXT : '';
 }
@@ -49,7 +49,7 @@ function countdownNotice() {
     if (days < 0 || days > COUNTDOWN_DAYS) return '';
     const [y, m, d] = s.challenge_end.split('-').map(Number);
     const when = days === 0 ? '本日' : `あと${days}日`;
-    return `${s.challenge_name || '公共交通オープンデータチャレンジ'}のデータ提供は${y}年${m}月${d}日で終了します（${when}）。JR東日本・東武・西武・京急・京王・東急の運行情報と、成田・羽田の一般航班の表示が終了します。`;
+    return `${s.challenge_name || '公共交通オープンデータチャレンジ'}のデータ提供は${y}年${m}月${d}日で終了します（${when}）。JR東日本・東武・西武・京急・京王・東急の運行情報と、羽田空港の一般の便（JAL・ANA以外）の表示が終了します。`;
 }
 
 // 通知・履歴の先頭に出す案内（終了済み、または終了前の予告）

@@ -62,7 +62,7 @@
 | バス時刻表 | 停留所ごとに平日・土曜・休日の全日の時刻表を表示します（都営バス・横浜市営バス・西武バス・大島バス・三宅村営バス） |
 | 船（東海汽船） | 伊豆諸島・小笠原航路の運航情報（運航予定・条件付き運航・一部欠航・就航判断待ち・欠航など）と、各島の本日の着岸港・出帆港変更を表示します。一部欠航では、寄らない港がわかるように表示します。航路はカードに追加でき、日付を切り替えて運航表も確認できます |
 | 島しょ部のバス | 大島バス・三宅村営バスの時刻表に対応。三宅島では、船がその日どの港に着くかに応じて、当日運行する港別の便を自動で判定します |
-| フライト | 羽田・成田の出発便・到着便に対応。JAL・ANA 便は搭乗口・ターミナル情報もあわせて表示します（Beta）。更新が 15 分以上途絶えた場合は、情報が古い可能性を表示します |
+| フライト | 羽田空港の出発便・到着便に対応（成田空港は JAL・ANA 便のみ）。JAL・ANA 便は搭乗口・ターミナル情報もあわせて表示します（Beta）。更新が 15 分以上途絶えた場合は、情報が古い可能性を表示します |
 | 空港へのナビゲーション | フライトカードから Google マップを起動し、空港・ターミナルへの経路案内を開始できます |
 | 公式サイトへのショートカット | カードに登録した路線・バス・航路の事業者公式サイトへ直接アクセスできます |
 | 路線検索 | ヘッダーの検索から、鉄道・バス・船・フライトをインクリメンタルに検索・追加できます |
@@ -83,7 +83,7 @@
 
 本サービスは、公共交通オープンデータセンターにおいて提供されるデータを利用しています。データは、必ずしも正確・完全なものとは限りません。本サービスの表示内容について、公共交通事業者への直接の問合せは行わないでください。
 
-- 一部のデータ（JR 東日本・東武鉄道・西武鉄道・京急電鉄・京王電鉄・東急電鉄の運行情報、JR 東日本・東武鉄道の列車ロケーション情報、成田・羽田のフライト情報）は「公共交通オープンデータチャレンジ2026」限定で提供されているもので、2027 年 2 月末まで提供予定です。提供終了後は該当する路線を「提供終了」と表示し、終了の 30 日前から予告します
+- 一部のデータ（JR 東日本・東武鉄道・西武鉄道・京急電鉄・京王電鉄・東急電鉄の運行情報、JR 東日本・東武鉄道の列車ロケーション情報、羽田のフライト情報）は「公共交通オープンデータチャレンジ2026」限定で提供されているもので、2027 年 2 月末まで提供予定です。提供終了後は該当する路線を「提供終了」と表示し、終了の 30 日前から予告します
 - 船・島しょ部のバスは、東海汽船（時刻表・運航情報）、大島旅客自動車（大島バス時刻表）、三宅村（三宅村営バス時刻表）のデータを利用しています
 - このサービスは、以下の著作物を改変して利用しています。
   - 東京都交通局、「運行情報」「列車ロケーション情報」「列車時刻表」「路線系統情報」「バスロケーション情報」「バス停情報」「バス路線情報」「バス時刻表」、クリエイティブ・コモンズ・ライセンス　表示4.0国際（https://creativecommons.org/licenses/by/4.0/deed.ja）
@@ -205,7 +205,7 @@ python3 -m http.server 8000
 | 巴士時刻表 | 依站牌顯示平日、週六、假日的全日時刻表（都營巴士、橫濱市營巴士、西武巴士、大島巴士、三宅村營巴士） |
 | 船（東海汽船） | 顯示伊豆諸島、小笠原航路的運航狀況（預定航行、附條件航行、部分停航、等待開航判斷、停航等），以及各島當天的靠港與改港；部分停航時會標出不靠的港。航路可加入卡片，也能切換日期查看航班表 |
 | 離島巴士 | 支援大島巴士、三宅村營巴士時刻表。三宅島會依當天船靠哪個港，自動判斷當天會開哪個港的班次 |
-| 航班 | 支援羽田、成田的出發與抵達航班；JAL、ANA 航班一併顯示登機門、航廈資訊（Beta）；超過 15 分鐘未更新時提示資料可能過舊 |
+| 航班 | 支援羽田機場的出發與抵達航班（成田機場僅限 JAL、ANA 航班）；JAL、ANA 航班一併顯示登機門、航廈資訊（Beta）；超過 15 分鐘未更新時提示資料可能過舊 |
 | 機場導航 | 從航班卡開啟 Google 地圖，導航至機場或航廈 |
 | 官網捷徑 | 直接開啟卡片內路線、巴士、航路業者的官方網站 |
 | 路線搜尋 | 從頂部搜尋列即時搜尋並加入鐵道、巴士、船、航班 |
@@ -226,7 +226,7 @@ python3 -m http.server 8000
 
 本服務使用公共交通開放資料中心提供的資料。資料不保證正確、完整。請勿就本服務的顯示內容直接詢問公共交通業者。
 
-- 部分資料（JR 東日本、東武鐵道、西武鐵道、京急電鐵、京王電鐵、東急電鐵的運行資訊，JR 東日本、東武鐵道的列車位置資訊，以及成田、羽田的航班資訊）為「公共交通オープンデータチャレンジ2026」限定提供，預定提供至 2027 年 2 月底。提供結束後相關路線會顯示「提供終了」，並於結束前 30 天開始預告
+- 部分資料（JR 東日本、東武鐵道、西武鐵道、京急電鐵、京王電鐵、東急電鐵的運行資訊，JR 東日本、東武鐵道的列車位置資訊，以及羽田的航班資訊）為「公共交通オープンデータチャレンジ2026」限定提供，預定提供至 2027 年 2 月底。提供結束後相關路線會顯示「提供終了」，並於結束前 30 天開始預告
 - 船與離島巴士使用東海汽船（時刻表、運航資訊）、大島旅客自動車（大島巴士時刻表）、三宅村（三宅村營巴士時刻表）的資料
 - 本服務改作並使用以下著作物：
   - 東京都交通局、「運行情報」「列車ロケーション情報」「列車時刻表」「路線系統情報」「バスロケーション情報」「バス停情報」「バス路線情報」「バス時刻表」、Creative Commons 姓名標示 4.0 國際（https://creativecommons.org/licenses/by/4.0/deed.ja）
@@ -339,7 +339,7 @@ For ferries, × means cancelled; △ means sailing subject to conditions, a chan
 
 ### Who it's for
 
-- **People living or working in the Tokyo area.** This is who the app is designed for. It covers trains across the Tokyo area (Tokyo, Kanagawa, Saitama and Chiba), several bus operators, flights at Haneda and Narita, and ferries to the Izu Islands.
+- **People living or working in the Tokyo area.** This is who the app is designed for. It covers trains across the Tokyo area (Tokyo, Kanagawa, Saitama and Chiba), several bus operators, flights at Haneda (and JAL and ANA flights at Narita), and ferries to the Izu Islands.
 - **Visitors to Tokyo.** If you are staying in Tokyo, you can set up cards for the trips you make often, such as hotel to office or hotel to the airport, and check them in one place. Keep in mind that the interface is in Japanese.
 - **Outside Japan.** The live data covers only the Tokyo area, so the app itself isn't useful for transit elsewhere. The source code is open, though: the idea of organizing transit information by trip rather than by line, and the front end itself, can be adapted to another city by connecting your own backend (see the [Wiki](https://github.com/Yu-En-Chen/tsukinkanban-web/wiki/Self-Hosting-Guide)).
 
@@ -356,7 +356,7 @@ For ferries, × means cancelled; △ means sailing subject to conditions, a chan
 | Bus timetables | Full timetables for weekdays, Saturdays and holidays at each stop (Toei Bus, Yokohama Municipal Bus, Seibu Bus, Oshima Bus, Miyake Village Bus) |
 | Ferries (Tokai Kisen) | Tokai Kisen is the ferry company serving the Izu Islands from Tokyo. Shows the status of sailings on the Izu Islands and Ogasawara routes (scheduled, subject to conditions, partly cancelled, decision pending, cancelled, etc.), and which port the ship uses at each island today. For partial cancellations, shows which stops are skipped. Ferry routes can be added to cards, and you can switch dates to see the sailing schedule |
 | Island buses | Timetables for the buses on Izu Oshima and Miyakejima. On Miyakejima, the ferry uses a different port depending on the weather, and some buses only run to meet it. The app works out which of those buses run today from the port the ferry is using |
-| Flights | Departures and arrivals at Haneda and Narita, Tokyo's two airports. JAL and ANA flights also show the gate and terminal (Beta). If updates stop for 15 minutes or more, the card warns that the information may be out of date |
+| Flights | Departures and arrivals at Haneda Airport (at Narita Airport, JAL and ANA flights only). JAL and ANA flights also show the gate and terminal (Beta). If updates stop for 15 minutes or more, the card warns that the information may be out of date |
 | Directions to the airport | Open Google Maps from a flight card to get directions to the airport or terminal |
 | Official sites | Jump straight to the official website of the operator of each line, bus route and ferry route on your cards |
 | Search | Search for and add trains, buses, ferries and flights as you type, from the header |
@@ -377,7 +377,7 @@ For ferries, × means cancelled; △ means sailing subject to conditions, a chan
 
 This service uses data provided by the Public Transportation Open Data Center (ODPT), Japan's open data platform for public transport. The data is not guaranteed to be accurate or complete. Please do not contact transport operators directly about what this service displays.
 
-- Some data (service information for JR East, Tobu Railway, Seibu Railway, Keikyu, Keio and Tokyu; train location data for JR East and Tobu Railway; flight information for Narita and Haneda) is provided only for the Open Data Challenge for Public Transportation 2026, and is scheduled to be available until the end of February 2027. After that, the affected lines are shown as "data feed ended", with notice given from 30 days before
+- Some data (service information for JR East, Tobu Railway, Seibu Railway, Keikyu, Keio and Tokyu; train location data for JR East and Tobu Railway; flight information for Haneda) is provided only for the Open Data Challenge for Public Transportation 2026, and is scheduled to be available until the end of February 2027. After that, the affected lines are shown as "data feed ended", with notice given from 30 days before
 - Ferries and island buses use data from Tokai Kisen (timetables and service status), Oshima Ryokaku Jidosha (Oshima Bus timetables) and Miyake Village (Miyake Village Bus timetables)
 - This service uses the following works in modified form:
   - Bureau of Transportation, Tokyo Metropolitan Government, "Train status information", "Train location information", "Train timetable", "Route information", "Bus location information", "Bus stop information", "Bus route information", "Bus timetable", Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/)
